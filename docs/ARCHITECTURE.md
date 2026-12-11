@@ -7,7 +7,7 @@ Kotlin with imports omitted; implemented sample source is under `app/src/main/ko
 
 ## 1. Reference and deliberate adaptations
 
-The patterns below were adapted from an internal, production-grade Android feature (list, detail, and multi-step workflow screens). That reference code is not part of this repository and is not a requirement. Only the architectural ideas were kept; product-specific behavior, framework inheritance, and vendor-specific code were dropped.
+The patterns below were adapted from an existing production Android feature (list, detail, and multi-step workflow screens). That reference code is not part of this repository and is not a requirement. Only the architectural ideas were kept; product-specific behavior, framework inheritance, and third-party integration code were dropped.
 
 | Reference pattern (generalized) | Pattern retained / adaptation |
 |---|---|
@@ -15,10 +15,10 @@ The patterns below were adapted from an internal, production-grade Android featu
 | Lobby screen with independently loaded sections | Independent section states; normalize the root contract to `ScreenState / UiState` |
 | Data fetch/stream use case | Meaningful fetch/stream orchestration; no mandatory forwarding UseCase |
 | Repository implementation for a remote API | Repository/data-source boundary and mapping; keep API-generated types out of the domain layer |
-| Multi-step workflow ViewModel and coordinator | Scoped workflow ownership and a stateless coordinator; remove fragment-based and external routing and concrete repository coupling |
+| Multi-step workflow ViewModel and coordinator | Scoped workflow ownership and a stateless coordinator; remove fragment-based and custom routing and concrete repository coupling |
 | Order-form validator with rule inheritance | Compose rules; replace rule inheritance with constructor-held configuration |
 
-The matching ViewModel and coordinator unit tests were also reviewed. Their behavioral coverage was retained; inherited test frameworks, vendor plugins, module layout, and GraphQL were excluded. AGENTS owns the forbidden list.
+The matching ViewModel and coordinator unit tests were also reviewed. Their behavioral coverage was retained; inherited test frameworks, third-party plugins, module layout, and GraphQL were excluded. AGENTS owns the forbidden list.
 
 ## 2. Target stack and dependency direction
 
