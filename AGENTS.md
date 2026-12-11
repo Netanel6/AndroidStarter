@@ -69,9 +69,9 @@ or development dependency. Read targeted sections with search before expanding c
 ## MUST NOT
 
 - Introduce or copy `MVIViewModelV2`, `BaseViewModel`, `BaseRepository`, `BaseUseCase`,
-  `ComposeFragment`, `BaseFragment`, `BaseScreen`, `BaseToolbarScreen`, or
+  `ComposeFragment`, `BaseScreen`, `BaseToolbarScreen`, or
   `BaseMVIViewModelV2Test` framework abstractions.
-- Introduce company-specific `ResultType`, external navigation helpers,
+- Introduce company-specific result types, external navigation helpers,
   inheritance-based validation frameworks, a generic `UiState<T>`, or a generic MVI framework.
   Standard AndroidX superclass use and interface implementation remain valid.
 - Put `UiAction`, consumable/event wrappers, pending navigation commands, or one-shot
