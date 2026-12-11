@@ -43,7 +43,7 @@ replacement; preference alone is not a revisit trigger.
 - **Status:** Accepted default.
 - **Decision:** Use Retrofit + OkHttp + kotlinx.serialization, with DTOs and transport handling confined to data. Expose small `AppResult` / `AppError` contracts.
 - **Reason:** Separate HTTP/serialization concerns from application models and screen behavior.
-- **Consequences:** Validate compatible versions, parsing and error policies; preserve cancellation. GraphQL and company-specific result types are not starter requirements.
+- **Consequences:** Validate compatible versions, parsing and error policies; preserve cancellation. GraphQL and custom result types are not starter requirements.
 - **Revisit when:** An established stack or a concrete protocol/backend requirement cannot be served reasonably by this choice.
 
 ## DEC-006 — Single-module first
