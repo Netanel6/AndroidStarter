@@ -7,24 +7,18 @@ Kotlin with imports omitted; implemented sample source is under `app/src/main/ko
 
 ## 1. Reference and deliberate adaptations
 
-Inspected only `trading/crypto/build.gradle.kts` and selected `trading/crypto/src/`
-production/tests in `trading.zip` on 2026-10-14, retrieved from the referenced chat's
-attachment. No unrelated trading source or external shared implementations were needed.
+The patterns below were adapted from an internal, production-grade Android feature (list, detail, and multi-step workflow screens). That reference code is not part of this repository and is not a requirement. Only the architectural ideas were kept; product-specific behavior, framework inheritance, and vendor-specific code were dropped.
 
-Evidence below is relative to `trading/crypto/src/main/kotlin/com/onezerobank/features/crypto/`:
-
-| Inspected reference | Pattern retained / adaptation |
+| Reference pattern (generalized) | Pattern retained / adaptation |
 |---|---|
-| `orderhistory/ui/history/CryptoOrderHistoryModel.kt`, `CryptoOrderHistoryViewModel.kt`, `CryptoOrderHistoryScreen.kt` in the same directory | Screen contract and event-driven rendering; replace inherited ViewModel/Screen and state-held `Consumable<UiAction>` |
-| `lobby/ui/CryptoLobbyModel.kt` | Independent section states; normalize the root contract to `ScreenState / UiState` |
-| `assets/domain/GetCryptoAssetsDataUseCaseImpl.kt` | Meaningful fetch/stream orchestration; no mandatory forwarding UseCase |
-| `trade/accountselection/data/CryptoTradeRepositoryImpl.kt` | Repository/data-source boundary and mapping; tighten it because some reference methods expose GraphQL-generated types |
-| `trade/CryptoTradeFlowSharedViewModel.kt`, `trade/navigation/CryptoTradeFlowCoordinator.kt` | Scoped workflow ownership and a stateless coordinator; remove fragment/proprietary routing and concrete repository coupling |
-| `trade/orderdata/validation/CryptoTradeOrderDataValidator.kt`, `CryptoTradeValidationRule.kt` in the same directory | Compose rules; replace `ConfiguredCryptoValidationRule` inheritance with constructor-held configuration |
+| History/list screen with an event-driven model | Screen contract and event-driven rendering; replace inherited ViewModel/Screen base classes and state-held one-shot actions |
+| Lobby screen with independently loaded sections | Independent section states; normalize the root contract to `ScreenState / UiState` |
+| Data fetch/stream use case | Meaningful fetch/stream orchestration; no mandatory forwarding UseCase |
+| Repository implementation for a remote API | Repository/data-source boundary and mapping; keep API-generated types out of the domain layer |
+| Multi-step workflow ViewModel and coordinator | Scoped workflow ownership and a stateless coordinator; remove fragment-based and proprietary routing and concrete repository coupling |
+| Order-form validator with rule inheritance | Compose rules; replace rule inheritance with constructor-held configuration |
 
-Also inspected `CryptoAssetsListViewModelTest.kt` and `CryptoTradeFlowCoordinatorTest.kt`
-in corresponding test packages. Retain behavioral coverage; exclude inherited test
-frameworks, bank plugins, module layout, and GraphQL. AGENTS owns the forbidden list.
+The matching ViewModel and coordinator unit tests were also reviewed. Their behavioral coverage was retained; inherited test frameworks, vendor plugins, module layout, and GraphQL were excluded. AGENTS owns the forbidden list.
 
 ## 2. Target stack and dependency direction
 

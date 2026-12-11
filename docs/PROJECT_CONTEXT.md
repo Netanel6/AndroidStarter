@@ -7,7 +7,7 @@ extend it for a real product. [ARCHITECTURE](ARCHITECTURE.md) owns the canonical
 [AGENTS](../AGENTS.md) the operating rules, and [DECISIONS](DECISIONS.md) the rationale.
 
 The implemented sample is a catalog with list and detail screens. It exercises the
-architecture without imposing financial/business behavior from the Crypto reference.
+architecture without imposing financial/business behavior from the reference feature.
 Authentication, durable storage, analytics, realtime streams, multi-step flows, a published
 UI library, and shared cross-platform code are outside the initial implementation.
 Optional UseCases, validators, and coordinators remain documented extension patterns;

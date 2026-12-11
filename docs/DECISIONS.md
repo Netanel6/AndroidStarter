@@ -18,7 +18,7 @@ replacement; preference alone is not a revisit trigger.
 
 - **Status:** Accepted.
 - **Decision:** Use screen-local `ScreenState`, `UiState`, `UiEvent`, `UiAction`; expose `StateFlow<ScreenState>` and `onEvent(UiEvent)` from plain ViewModels for non-trivial screens.
-- **Reason:** Preserve the inspected Crypto screen model with explicit, testable behavior.
+- **Reason:** Preserve the inspected reference screen model with explicit, testable behavior.
 - **Consequences:** Compose renders immutable state. Complex screens may compose concrete section states; no generic state engine is needed.
 - **Revisit when:** A demonstrated screen requirement cannot be expressed clearly through this contract; attempt local composition first.
 
@@ -43,7 +43,7 @@ replacement; preference alone is not a revisit trigger.
 - **Status:** Accepted default.
 - **Decision:** Use Retrofit + OkHttp + kotlinx.serialization, with DTOs and transport handling confined to data. Expose small `AppResult` / `AppError` contracts.
 - **Reason:** Separate HTTP/serialization concerns from application models and screen behavior.
-- **Consequences:** Validate compatible versions, parsing and error policies; preserve cancellation. GraphQL and bank result types are not starter requirements.
+- **Consequences:** Validate compatible versions, parsing and error policies; preserve cancellation. GraphQL and company-specific result types are not starter requirements.
 - **Revisit when:** An established stack or a concrete protocol/backend requirement cannot be served reasonably by this choice.
 
 ## DEC-006 — Single-module first
@@ -66,7 +66,7 @@ replacement; preference alone is not a revisit trigger.
 
 - **Status:** Accepted; strict constraint.
 - **Decision:** Use ordinary AndroidX lifecycle classes, concrete collaborators, and composed rules. Do not introduce custom base ViewModels/repositories/UseCases/screens/tests or a generic MVI/validation framework.
-- **Reason:** Remove proprietary coupling and hidden inherited behavior from the reference approach.
+- **Reason:** Remove project-specific coupling and hidden inherited behavior from the reference approach.
 - **Consequences:** Small explicit boilerplate is acceptable. Reuse helpers, interfaces, functions, and composition; AGENTS owns the exact forbidden list.
 - **Revisit when:** Repeated real behavior merits a composed helper. Relaxing the prohibition itself requires an explicit architectural scope change, not convenience.
 
