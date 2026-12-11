@@ -69,9 +69,9 @@ or development dependency. Read targeted sections with search before expanding c
 ## MUST NOT
 
 - Introduce or copy `MVIViewModelV2`, `BaseViewModel`, `BaseRepository`, `BaseUseCase`,
-  `ComposeFragment`, `BaseFragment`, `BaseScreen`, `BaseToolbarScreen`, or
+  `ComposeFragment`, `BaseScreen`, `BaseToolbarScreen`, or
   `BaseMVIViewModelV2Test` framework abstractions.
-- Introduce company-specific `ResultType`, external navigation helpers,
+- Introduce custom result types, custom navigation helpers,
   inheritance-based validation frameworks, a generic `UiState<T>`, or a generic MVI framework.
   Standard AndroidX superclass use and interface implementation remain valid.
 - Put `UiAction`, consumable/event wrappers, pending navigation commands, or one-shot
@@ -80,7 +80,7 @@ or development dependency. Read targeted sections with search before expanding c
   cross-platform dependencies, or additional Gradle modules by default.
 - Expose DTOs/transport responses above data, access APIs from Compose/ViewModels,
   inject one ViewModel into another, expose mutable state, or use `GlobalScope`.
-- Copy external source, credentials, branding, or business rules into the starter.
+- Copy closed-source code, credentials, branding, or business rules into the starter.
 
 ## Validation
 

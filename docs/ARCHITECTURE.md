@@ -7,24 +7,18 @@ Kotlin with imports omitted; implemented sample source is under `app/src/main/ko
 
 ## 1. Reference and deliberate adaptations
 
-Inspected only `reference/sample/build.gradle.kts` and selected `reference/sample/src/`
-production/tests in `trading.zip` on 2026-10-14, retrieved from the referenced chat's
-attachment. No unrelated trading source or external shared implementations were needed.
+The patterns below were adapted from an existing production Android feature (list, detail, and multi-step workflow screens). That reference code is not part of this repository and is not a requirement. Only the architectural ideas were kept; product-specific behavior, framework inheritance, and third-party integration code were dropped.
 
-Evidence below is relative to `reference/sample/src/main/kotlin/com/example/features/sample/`:
-
-| Inspected reference | Pattern retained / adaptation |
+| Reference pattern (generalized) | Pattern retained / adaptation |
 |---|---|
-| `orderhistory/ui/history/SampleOrderHistoryModel.kt`, `SampleOrderHistoryViewModel.kt`, `SampleOrderHistoryScreen.kt` in the same directory | Screen contract and event-driven rendering; replace inherited ViewModel/Screen and state-held `Consumable<UiAction>` |
-| `lobby/ui/SampleLobbyModel.kt` | Independent section states; normalize the root contract to `ScreenState / UiState` |
-| `assets/domain/GetSampleAssetsDataUseCaseImpl.kt` | Meaningful fetch/stream orchestration; no mandatory forwarding UseCase |
-| `trade/accountselection/data/SampleTradeRepositoryImpl.kt` | Repository/data-source boundary and mapping; tighten it because some reference methods expose GraphQL-generated types |
-| `trade/SampleTradeFlowSharedViewModel.kt`, `trade/navigation/SampleTradeFlowCoordinator.kt` | Scoped workflow ownership and a stateless coordinator; remove fragment/external routing and concrete repository coupling |
-| `trade/orderdata/validation/SampleTradeOrderDataValidator.kt`, `SampleTradeValidationRule.kt` in the same directory | Compose rules; replace `ConfiguredSampleValidationRule` inheritance with constructor-held configuration |
+| History/list screen with an event-driven model | Screen contract and event-driven rendering; replace inherited ViewModel/Screen base classes and state-held one-shot actions |
+| Lobby screen with independently loaded sections | Independent section states; normalize the root contract to `ScreenState / UiState` |
+| Data fetch/stream use case | Meaningful fetch/stream orchestration; no mandatory forwarding UseCase |
+| Repository implementation for a remote API | Repository/data-source boundary and mapping; keep API-generated types out of the domain layer |
+| Multi-step workflow ViewModel and coordinator | Scoped workflow ownership and a stateless coordinator; remove fragment-based and custom routing and concrete repository coupling |
+| Order-form validator with rule inheritance | Compose rules; replace rule inheritance with constructor-held configuration |
 
-Also inspected `SampleAssetsListViewModelTest.kt` and `SampleTradeFlowCoordinatorTest.kt`
-in corresponding test packages. Retain behavioral coverage; exclude inherited test
-frameworks, plugins, module layout, and GraphQL. AGENTS owns the forbidden list.
+The matching ViewModel and coordinator unit tests were also reviewed. Their behavioral coverage was retained; inherited test frameworks, third-party plugins, module layout, and GraphQL were excluded. AGENTS owns the forbidden list.
 
 ## 2. Target stack and dependency direction
 
