@@ -69,6 +69,19 @@ missing body, and decoding failures become `InvalidData`. HTTP 401/403 become Un
 become Network; cancellation propagates. There is no automatic retry, auth header, disk
 cache, payload logging, or implicit credential storage. Repository tests use MockWebServer.
 
+### Claude Code verification
+
+The [Stop hook](../.claude/settings.json) uses Python 3 and Git. At the end of a
+Claude Code response it checks for pending changes to Android sources, resources,
+ProGuard rules, and Gradle inputs, including staged and untracked files. With any
+such changes it runs debug unit tests, assembly, and lint through the wrapper.
+This applies to the whole worktree, including edits made outside Claude. A clean
+worktree or documentation-only diff skips Gradle. Changes already committed before
+Stop are outside this check. Device checks for UI changes follow [AGENTS.md](../AGENTS.md).
+
+Failure returns the end of the build log to Claude for correction and a manual
+rerun. A continuation triggered by a Stop hook skips this hook to avoid a loop.
+
 ### Validation record
 
 Executed locally on 2026-10-14:

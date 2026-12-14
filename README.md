@@ -22,6 +22,12 @@ The default build uses offline sample data. No account, API key, or server is re
 The debug APK is `app/build/outputs/apk/debug/app-debug.apk`. Release builds are
 minified and unsigned; configure your own signing before distribution.
 
+## Claude Code
+
+Start `claude` from the repository root. Open `/hooks` to inspect the project’s
+Stop hook and approve it if prompted. [CLAUDE.md](CLAUDE.md) imports the shared agent rules.
+See [project context](docs/PROJECT_CONTEXT.md#claude-code-verification) for the trigger and checks.
+
 ## Start a real product
 
 Copy/clone this repository, rename its app identity, configure integrations, remove the
